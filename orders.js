@@ -52,14 +52,14 @@ app.get("/order/:id", (req, res) => {
         .then(order => {
             if (order) {
                 // We have the order, now let's ask the other services for the details!
-                axios.get(`service-customers.vercel.app/customers/${order.CustomerID}`)
+                axios.get(`https://service-customers.vercel.app/customers/${order.CustomerID}`)
                     .then(response => {
                         const orderObject = {
                             customerName: response.data.customer.name,
                             bookTitle: "" // We will fill this next
                         };
                         
-                        axios.get(`service-books.vercel.app/books/${order.BookID}`)
+                        axios.get(`https://service-books.vercel.app//books/${order.BookID}`)
                             .then(response => {
                                 orderObject.bookTitle = response.data.book.title;
                                 orderObject.initialDate = order.initialDate;
